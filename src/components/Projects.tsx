@@ -46,6 +46,7 @@ const insuranceOperations: Project = {
     "Accessibility and automated verification belong in the architecture, not at the end"
   ],
   link: "/dg-portfolio/insurance-operations/",
+  demo: "https://dgutensohn03.github.io/dotnet-insurance-dashboard/",
   github: "https://github.com/dgutensohn03/dotnet-insurance-dashboard",
   image: "./images/projects/insurance/insureops-dashboard-card.svg",
   featured: true,
@@ -55,14 +56,14 @@ const insuranceOperations: Project = {
 
 export default function Projects() {
   const [modalProject, setModalProject] = useState<string | null>(null);
-  const allProjects = [insuranceOperations, ...projects];
+  const allProjects = [...projects.filter(p => p.id === "propertyops"), insuranceOperations, ...projects.filter(p => p.id !== "propertyops")];
 
   const openModal = (id: string) => setModalProject(id);
   const closeModal = () => setModalProject(null);
 
   return (
     <div className="w-full flex justify-center">
-      <div className="w-full max-w-3xl flex flex-col">
+      <div className="w-full max-w-5xl flex flex-col">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

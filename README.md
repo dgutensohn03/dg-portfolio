@@ -28,9 +28,15 @@ My background spans frontend architecture, full-stack application development, U
 
 | System | Problem / Outcome | Engineering focus |
 | --- | --- | --- |
+| **[PropertyOps Intelligence](https://dgutensohn03.github.io/PropertyOps/case-study/)** | Independent fictional property operations prototype, validated data pipeline, maintenance workflows, explainable metrics. | Python, FastAPI, Pandas, PostgreSQL, Docker, Azure templates |
+| **[InsureOps](https://dgutensohn03.github.io/dg-portfolio/insurance-operations/)** | Independent fictional insurance operations prototype and recoverable record lifecycle. | C#, .NET, Blazor, ASP.NET Core, testing |
 | **Enterprise Certification Platform** | Multi-track certification, enrollment, scheduled releases, notifications, real-time leaderboards, progression and centralized analytics. | React, TypeScript, Node.js, Firebase, PostgreSQL, Cloud Functions, OAuth 2.0, xAPI / SCORM |
 | **Learning Analytics Platform** | Captures and normalizes learner activity across course technologies and turns it into actionable, securely segmented client insights. | React, TypeScript, Google Cloud Functions, Microsoft 365 OAuth, Plotly, multi-tenant architecture |
 | **AI-Assisted Engineering Lifecycle** | Demonstrates an AI-supported workflow from investigation and planning through implementation, testing, review and iteration without outsourcing engineering judgment. | Agentic workflows, architecture, validation, testing, human review |
+
+## Portfolio presentation standard
+
+See [Portfolio Engineering Standard](docs/PORTFOLIO_STANDARD.md) for consistent project cards, case studies, repository documentation and quality evidence.
 
 ## Engineering principles
 

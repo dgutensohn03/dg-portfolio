@@ -1,87 +1,37 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
 import { Project } from "../data/projects";
+import { ArrowUpRight, ArrowRight, Code2 } from "lucide-react";
 
-type Props = {
-  project: Project;
-  openModal: () => void;
-};
+type Props = { project: Project; openModal: () => void };
 
 const withBasePath = (src: string) => {
   if (/^(https?:)?\/\//.test(src) || src.startsWith("data:")) return src;
-
-  const cleanSrc = src.replace(/^\.\//, "").replace(/^\//, "");
-  const basePath = process.env.NODE_ENV === "production" ? "/dg-portfolio" : "";
-  return `${basePath}/${cleanSrc}`;
+  const clean = src.replace(/^\.\//, "").replace(/^\//, "");
+  return (process.env.NODE_ENV === "production" ? "/dg-portfolio" : "") + "/" + clean;
 };
 
 export default function ProjectCard({ project, openModal }: Props) {
-  const [isDark, setIsDark] = useState(false);
-
-  useEffect(() => {
-    const checkDark = () =>
-      setIsDark(document.documentElement.classList.contains("dark"));
-    checkDark();
-
-    const observer = new MutationObserver(checkDark);
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["class"],
-    });
-
-    return () => observer.disconnect();
-  }, []);
-
+  const independent = !!project.demo;
   return (
-    <div
-      onClick={openModal}
-      className={`
-        cursor-pointer group flex flex-col rounded-xl overflow-hidden border shadow-sm hover:shadow-lg
-        w-full max-w-80 sm:w-80 h-full min-h-[28rem]
-        ${
-          isDark
-            ? "bg-[#1e1e1e] text-gray-100 border-gray-700"
-            : "bg-white text-gray-900 border-gray-200"
-        }
-      `}
-    >
-      {/* Image */}
-      {project.image && (
-        <div className="relative w-full h-52 overflow-hidden">
-          <img
-            src={withBasePath(project.image)}
-            alt={project.title}
-            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-          />
-          {project.category && (
-            <span className="absolute top-3 left-3 text-xs sm:text-sm font-semibold uppercase px-2 py-1 rounded-full bg-[var(--accent)] text-white">
-              {project.category}
-            </span>
-          )}
+    <article className="group flex w-full max-w-[24rem] sm:w-[22rem] h-full flex-col overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--case-card)] text-[var(--fg)] shadow-sm transition-shadow hover:shadow-lg">
+      <button type="button" onClick={openModal} aria-label={"View project details: " + project.title} className="relative block w-full aspect-[16/10] overflow-hidden border-b border-[var(--hairline)] bg-[var(--case-card)] text-left focus-visible:outline-2 focus-visible:outline-offset-[-4px]">
+        {project.image ? <img src={withBasePath(project.image)} alt={project.title + " preview"} loading="lazy" className="h-full w-full object-cover object-top motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.025]" /> : <div className="flex h-full items-center justify-center"><Code2 size={48} aria-hidden="true" /></div>}
+      </button>
+      <div className="flex flex-1 flex-col gap-3 p-5">
+        <p className="text-[11px] font-semibold uppercase tracking-[.12em] text-[var(--muted)]">{project.client || (independent ? "Independent project" : project.category || "Engineering project")}</p>
+        <h3 className="text-xl font-bold leading-snug">{project.title}</h3>
+        <p className="text-sm text-[var(--muted)]">{project.role}</p>
+        <p className="text-sm leading-relaxed text-[var(--muted)]">{project.shortDescription || project.description}</p>
+        <div className="flex flex-wrap gap-1.5" aria-label="Technologies">
+          {project.tech.slice(0, 5).map(t => <span key={t} className="rounded-md border border-[var(--hairline)] px-2 py-1 text-xs">{t}</span>)}
         </div>
-      )}
-
-      {/* Text Content */}
-      <div className="flex flex-col flex-1 p-4 sm:p-5">
-        <h3 className="text-lg sm:text-xl font-bold leading-snug mb-3 break-words">
-          {project.title}
-        </h3>
-
-        {project.client && (
-          <p className="text-sm font-semibold mb-1">{project.client}</p>
-        )}
-
-        {project.role && (
-          <p className="text-sm font-normal mb-2">{project.role}</p>
-        )}
-
-        {project.shortDescription && (
-          <p className={isDark ? "text-gray-300" : "text-gray-600"}>
-            {project.shortDescription}
-          </p>
-        )}
+        <div className="mt-auto flex flex-col gap-2 border-t border-[var(--hairline)] pt-4">
+          {project.demo && project.link ? <a href={project.link} className="flex min-h-11 items-center justify-between rounded-lg bg-[var(--accent)] px-3 py-2 text-sm font-semibold text-white hover:opacity-90">Explore case study <ArrowRight size={16} aria-hidden="true" /></a> : <button type="button" onClick={openModal} className="flex min-h-11 items-center justify-between rounded-lg bg-[var(--accent)] px-3 py-2 text-sm font-semibold text-white hover:opacity-90">View project details <ArrowRight size={16} aria-hidden="true" /></button>}
+          {project.demo && <div className="flex flex-wrap gap-2"><a href={project.demo} target="_blank" rel="noopener noreferrer" className="flex min-h-10 flex-1 items-center justify-center gap-1 rounded-lg border border-[var(--hairline)] px-2 text-xs font-semibold hover:border-[var(--accent)]">Live application <ArrowUpRight size={14}/></a>{project.github && <a href={project.github} target="_blank" rel="noopener noreferrer" className="flex min-h-10 flex-1 items-center justify-center gap-1 rounded-lg border border-[var(--hairline)] px-2 text-xs font-semibold hover:border-[var(--accent)]">Source code <Code2 size={14}/></a>}</div>}
+          {project.demo && <button type="button" onClick={openModal} className="min-h-9 text-xs font-medium text-[var(--muted)] hover:underline">Quick project overview</button>}
+        </div>
       </div>
-    </div>
+    </article>
   );
 }
