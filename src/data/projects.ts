@@ -14,6 +14,7 @@ export interface Project {
   keyTakeaways?: string[]
   link?: string
   github?: string
+  demo?: string
   image?: string
   featured?: boolean
   category?: "enterprise" | "simulation" | "mobile" | "portal" | "innovation"
@@ -21,6 +22,26 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    id: "propertyops",
+    title: "PropertyOps Intelligence — Property Operations Platform",
+    role: "Independent Python / Full-Stack Engineering Project",
+    shortDescription: "A Python-first operations prototype connecting maintenance workflows, resource management and explainable analytics across a fictional property portfolio.",
+    description: "An AI-assisted independent engineering and learning project with 1,284 deterministic synthetic work orders, a responsive public demo and a locally runnable SQL-backed API prototype. No employer or real resident records are used.",
+    problem: "Maintenance teams need to coordinate repairs, resident access, staffing, inventory and operational performance in a single understandable workspace.",
+    solution: "Connect editable maintenance and resource workflows to a validated Python data pipeline, interactive reporting and a shared static/API storage adapter.",
+    tech: ["Python", "FastAPI", "Pandas", "Pydantic", "SQLAlchemy", "PostgreSQL", "JavaScript", "Docker", "Alembic", "Playwright", "Azure Bicep"],
+    architecture: ["Deterministic CSV/JSON ETL with validation and UTC normalization", "Versioned dashboard contract shared by static export and FastAPI", "SQL module snapshots with optimistic revisions and transactional audit history", "Optional Entra API token verification and single-portfolio role enforcement", "Unprovisioned Azure infrastructure templates and test-gated GitHub Pages deployment"],
+    highlights: ["Work orders, technician assignments, resident access coordination and preventive maintenance", "Rule-based recommendations, historical workload forecasting and capacity scenarios", "Inventory, assets, budgets and executive reporting", "Automated Python, browser, PostgreSQL and infrastructure checks"],
+    keyTakeaways: ["Keep public demo access separate from persistent backend infrastructure", "Explain operational metrics and forecast assumptions", "Use testable validation and revision checks to protect shared data", "Document production gaps honestly: interactive login, tenant isolation and live Azure validation are unfinished"],
+    link: "https://dgutensohn03.github.io/PropertyOps/case-study/",
+    demo: "https://dgutensohn03.github.io/PropertyOps/",
+    github: "https://github.com/dgutensohn03/PropertyOps",
+    image: "https://dgutensohn03.github.io/PropertyOps/previews/desktop-overview.png",
+    featured: true,
+    category: "enterprise",
+    tags: ["Independent Project", "Python", "Analytics", "Full-Stack", "Property Operations", "DevOps"]
+  },
   {
   id: "vcert",
   title: "VCert — Enterprise Certification Platform",
