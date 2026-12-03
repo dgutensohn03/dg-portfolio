@@ -20,3 +20,6 @@ Historical/client: retain history, check ownership and confidentiality, do not a
 
 ## Change process
 Read actual implementation and existing documentation. Preserve useful details. Review the diff, test affected runtime, publish and inspect current workflow results. Do not pin or promote unfinished projects without verifying scope. Keep version history separate from the current product overview.
+
+## Automated export contract
+The portfolio deployment now checks the exported homepage, InsureOps case study and technical deep dive for their critical navigation paths, including the PropertyOps demo and case study links. It also verifies local image/frame files referenced with the production base path on those pages. External destination uptime, dynamically rendered modal interactions, browser accessibility and visual quality require separate checks; the static contract does not certify them.

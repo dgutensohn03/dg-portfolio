@@ -47,7 +47,7 @@ const insuranceOperations: Project = {
     "A typed service boundary lets the UI run against either a demo provider or an ASP.NET Core API",
     "Accessibility and automated verification belong in the architecture, not at the end"
   ],
-  link: "/dg-portfolio/insurance-operations/",
+  link: "/insurance-operations/",
   demo: "https://dgutensohn03.github.io/dotnet-insurance-dashboard/",
   github: "https://github.com/dgutensohn03/dotnet-insurance-dashboard",
   image: "./images/projects/insurance/insureops-dashboard-card.svg",
