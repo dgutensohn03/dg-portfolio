@@ -29,8 +29,24 @@ jobs:
       - name: Build project
         run: npm run build
 
-      - name: Verify flagship static routes and navigation
+      - name: Verify exported route files
         run: python3 scripts/check-portfolio-export.py
+
+      - name: Verify rendered flagship navigation at the Pages base path
+        shell: bash
+        run: |
+          npm install --prefix "$RUNNER_TEMP/portfolio-browser" --no-save playwright@1.55.0
+          "$RUNNER_TEMP/portfolio-browser/node_modules/.bin/playwright" install --with-deps chromium
+          mkdir -p "$RUNNER_TEMP/portfolio-site"
+          ln -s "$GITHUB_WORKSPACE/out" "$RUNNER_TEMP/portfolio-site/dg-portfolio"
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/portfolio-site" > "$RUNNER_TEMP/portfolio-site.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8765/dg-portfolio/ >/dev/null; then break; fi
+            sleep 1
+          done
+          NODE_PATH="$RUNNER_TEMP/portfolio-browser/node_modules" node scripts/check-portfolio-browser.cjs
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
