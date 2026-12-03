@@ -12,24 +12,26 @@ const insuranceOperations: Project = {
   title: "InsureOps — Insurance Operations Platform",
   role: "Full-Stack .NET Engineer",
   shortDescription:
-    "A production-minded insurance operations dashboard for managing policies, claims, customers, lifecycle workflows, and calculated portfolio metrics.",
+    "A fictional insurance operations platform with editable policies and claims, stable customer relationships, recoverable lifecycle actions, and derived portfolio metrics.",
   description:
-    "Designed and built a full-stack insurance operations product with Blazor WebAssembly, modern C#, ASP.NET Core APIs, typed service boundaries, recoverable domain lifecycle actions, responsive workflows, and automated browser and unit testing.",
+    "Designed and built a full-stack insurance operations product with Blazor WebAssembly, modern C#, ASP.NET Core APIs, typed service boundaries, migration-managed SQLite, transactional record history, revision-aware edits, responsive workflows, and automated verification.",
   problem:
     "Operational insurance data spans related customers, policies, claims, lifecycle states, and portfolio metrics. The challenge was to make those relationships understandable and maintainable without reducing the experience to a static dashboard.",
   solution:
     "Built an interactive operations application where users can create and maintain records, archive and restore history, inspect operational detail, and see derived portfolio metrics recalculate from the same underlying domain data.",
-  tech: ["C#", ".NET", "Blazor WebAssembly", "ASP.NET Core", "REST APIs", "xUnit", "Playwright", "GitHub Actions"],
+  tech: ["C#", ".NET", "Blazor WebAssembly", "ASP.NET Core", "REST APIs", "EF Core", "SQLite", "xUnit", "Playwright", "GitHub Actions"],
   architecture: [
     "Blazor WebAssembly component UI with typed service abstraction",
     "ASP.NET Core minimal API with dependency injection and repository boundaries",
-    "Shared domain models across client and API projects",
+    "Shared domain models and stable customer IDs across client and API projects",
+    "Migration-managed SQLite with transactional audit events and optimistic concurrency",
     "Demo data provider for static GitHub Pages deployment",
-    "Automated build, unit-test, browser-test, and deployment pipeline"
+    "Automated unit, real HTTP integration, browser and deployment pipeline"
   ],
   highlights: [
     "Editable claim, policy, and customer workflows with controlled business identifiers",
     "Recoverable archive and restore lifecycle for claims and customers",
+    "Record activity timeline and revision conflict handling",
     "Calculated premium, exposure, workload, and loss-ratio portfolio signals",
     "Keyboard-aware dialogs, focus management, scroll locking, responsive layouts, and reduced-motion support",
     "Cross-browser Playwright coverage for operational workflows"
