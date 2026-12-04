@@ -31,7 +31,7 @@ export default function Navbar({ active, scrollToId }: NavbarProps) {
 
   return (
     <header
-      className="fixed top-[max(12px,env(safe-area-inset-top))] left-1/2 z-50 w-[calc(100%-16px)] max-w-[440px] -translate-x-1/2 md:top-6 md:w-[calc(100%-48px)] md:max-w-[740px]"
+      className="fixed top-[max(12px,env(safe-area-inset-top))] left-1/2 z-50 w-[calc(100%_-_16px)] max-w-[440px] -translate-x-1/2 md:top-6 md:w-[calc(100%_-_48px)] md:max-w-[740px]"
       data-portfolio-navbar
     >
       <div className={`flex items-center gap-1 rounded-[20px] border p-1.5 backdrop-blur-xl md:gap-3 md:rounded-full md:px-2 md:py-1.5 ${theme === "light" ? "border-white/80 bg-white/90 shadow-[0_8px_32px_rgba(15,23,42,0.10),0_1px_3px_rgba(15,23,42,0.05)]" : "border-white/10 bg-neutral-900/90 shadow-[0_8px_32px_rgba(0,0,0,0.28)]"}`}>
