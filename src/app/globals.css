@@ -1,8 +1,11 @@
 /* === FONT IMPORTS === */
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Fira+Code:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Fira+Code:wght@400;500&family=Sora:wght@600;700&display=swap");
 @import "tailwindcss";
 
 :root {
+  --font-geist-sans: "Inter", system-ui, sans-serif;
+  --font-geist-mono: "Fira Code", ui-monospace, monospace;
+  --font-sora: "Sora", "Space Grotesk", system-ui, sans-serif;
   --bg: #ffffff;
   --fg: #1e293b;
   --muted: #475569;

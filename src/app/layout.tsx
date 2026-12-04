@@ -1,27 +1,6 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Sora, Inter } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["300", "400", "800", "900"],
-});
-export const sora = Sora({
-  subsets: ["latin"],
-  weight: ["600", "700"],
-  variable: "--font-sora",
-});
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   title: "Daniel Gutensohn - Portfolio",
@@ -58,9 +37,6 @@ export default function RootLayout({
 
       <body
         className={`
-          ${geistSans.variable}
-          ${geistMono.variable}
-          ${sora.variable}
           antialiased
           bg-background
           text-foreground
