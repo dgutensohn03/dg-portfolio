@@ -1,8 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Home, User, Folder, Mail, Settings, BookOpen, type LucideIcon } from "lucide-react";
-import Monogram from "../Monogram";
+import { House, UserRound, Layers, Mail, Settings2, BookOpen, type LucideIcon } from "lucide-react";
 import SettingsMenu from "./SettingsMenu";
 import { useTheme } from "../ThemeProvider";
 import { SectionId } from "../../hooks/useActiveSection";
@@ -14,9 +13,9 @@ interface NavbarProps {
 }
 
 const sections: { id: SectionId; icon: LucideIcon; label: string }[] = [
-  { id: "home", icon: Home, label: "Home" },
-  { id: "about", icon: User, label: "About" },
-  { id: "projects", icon: Folder, label: "Projects" },
+  { id: "home", icon: House, label: "Home" },
+  { id: "about", icon: UserRound, label: "About" },
+  { id: "projects", icon: Layers, label: "Projects" },
   { id: "learn", icon: BookOpen, label: "Learn" },
   { id: "contact", icon: Mail, label: "Contact" },
 ];
@@ -26,18 +25,24 @@ export default function Navbar({ active, scrollToId }: NavbarProps) {
   const gearRef = useRef<HTMLButtonElement>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
 
-  const control = "flex h-11 min-w-11 shrink-0 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-xl motion-safe:transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]";
+  const control = "relative flex h-11 min-w-11 cursor-pointer items-center justify-center rounded-[13px] motion-safe:transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)]";
   const inactive = "text-[var(--muted)] hover:bg-[var(--fg)]/5 hover:text-[var(--fg)]";
-  const selected = "bg-[var(--accent)]/10 text-[var(--accent)]";
+  const selected = "bg-[var(--accent)]/10 text-[var(--fg)]";
 
   return (
-    <header className="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-5xl" data-portfolio-navbar>
-      <div className={`flex items-center justify-between gap-1 rounded-2xl border px-2 py-1.5 sm:gap-3 sm:px-5 sm:py-2 backdrop-blur-2xl shadow-[0_12px_36px_rgba(0,0,0,0.14)] ${theme === "light" ? "border-white/50 bg-white/75" : "border-neutral-700/50 bg-neutral-800/85"}`}>
-        <div className="hidden min-[360px]:flex shrink-0 items-center justify-center [&>div]:!h-8 [&>div]:!w-8 [&>div]:!text-sm sm:[&>div]:!h-10 sm:[&>div]:!w-10 sm:[&>div]:!text-base">
-          <Monogram />
+    <header
+      className="fixed top-[max(12px,env(safe-area-inset-top))] left-1/2 z-50 w-[calc(100%-16px)] max-w-[440px] -translate-x-1/2 md:top-6 md:w-[calc(100%-48px)] md:max-w-[740px]"
+      data-portfolio-navbar
+    >
+      <div className={`flex items-center gap-1 rounded-[20px] border p-1.5 backdrop-blur-xl md:gap-3 md:rounded-full md:px-2 md:py-1.5 ${theme === "light" ? "border-white/80 bg-white/90 shadow-[0_8px_32px_rgba(15,23,42,0.10),0_1px_3px_rgba(15,23,42,0.05)]" : "border-white/10 bg-neutral-900/90 shadow-[0_8px_32px_rgba(0,0,0,0.28)]"}`}>
+        <div className="hidden shrink-0 items-center gap-2 pl-1.5 md:flex" aria-label="Daniel Gutensohn">
+          <span className="flex size-9 items-center justify-center rounded-full border border-[var(--hairline)] bg-[var(--fg)]/[0.04] text-[13px] font-bold tracking-[-0.06em] text-[var(--fg)]">
+            DG<span aria-hidden="true" className="ml-0.5 text-[var(--accent)]">.</span>
+          </span>
+          <span className="hidden text-xs font-semibold tracking-tight text-[var(--fg)] lg:inline">Portfolio</span>
         </div>
 
-        <div role="navigation" aria-label="Portfolio sections" className="flex min-w-0 flex-1 items-center justify-center gap-0.5 sm:gap-2">
+        <div role="navigation" aria-label="Portfolio sections" className="grid min-w-0 flex-1 grid-cols-5 gap-0.5 md:gap-1">
           {sections.map(({ id, icon: Icon, label }) => {
             const isActive = active === id;
             return (
@@ -46,25 +51,27 @@ export default function Navbar({ active, scrollToId }: NavbarProps) {
                 type="button"
                 onClick={() => scrollToId(id)}
                 aria-current={isActive ? "location" : undefined}
-                className={`${control} w-11 sm:w-[52px] ${isActive ? selected : inactive}`}
+                className={`${control} flex-col gap-1 md:flex-row md:gap-1.5 md:rounded-full md:px-2 ${isActive ? selected : inactive}`}
               >
-                <Icon aria-hidden="true" className="size-[17px] sm:size-[19px]" strokeWidth={1.7} />
-                <span className="text-[10px] leading-none font-medium">{label}</span>
+                <Icon aria-hidden="true" className={`size-[17px] shrink-0 md:size-[16px] ${isActive ? "text-[var(--accent)]" : ""}`} strokeWidth={1.8} />
+                <span className={`text-[10px] leading-none md:text-xs ${isActive ? "font-semibold" : "font-medium"}`}>{label}</span>
+                {isActive && <span aria-hidden="true" className="absolute bottom-[3px] left-1/2 h-0.5 w-3 -translate-x-1/2 rounded-full bg-[var(--accent)] md:hidden" />}
               </button>
             );
           })}
         </div>
 
+        <div className="h-6 w-px shrink-0 bg-[var(--hairline)]" aria-hidden="true" />
         <button
           ref={gearRef}
           type="button"
           aria-label="Settings"
           aria-expanded={settingsOpen}
           onClick={() => setSettingsOpen(p => !p)}
-          className={`${control} w-11 ${settingsOpen ? selected : inactive}`}
+          className={`${control} w-11 shrink-0 flex-col gap-1 md:rounded-full ${settingsOpen ? selected : inactive}`}
         >
-          <Settings aria-hidden="true" className="size-[17px] sm:size-[19px]" strokeWidth={1.7} />
-          <span aria-hidden="true" className="text-[10px] leading-none font-medium">Settings</span>
+          <Settings2 aria-hidden="true" className={`size-[17px] md:size-[19px] ${settingsOpen ? "text-[var(--accent)]" : ""}`} strokeWidth={1.8} />
+          <span aria-hidden="true" className="text-[10px] leading-none font-medium md:hidden">Settings</span>
         </button>
 
         <SettingsMenu
