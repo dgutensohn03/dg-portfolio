@@ -49,6 +49,22 @@ async function main() {
       mobile.on('pageerror', error => mobileErrors.push(error.message));
       const mobileResponse = await mobile.goto(base);
       assert(mobileResponse && mobileResponse.ok(), 'Mobile homepage failed to load');
+      const navbar = mobile.locator('[data-portfolio-navbar]');
+      await navbar.getByRole('button', { name: 'Projects', exact: true }).waitFor();
+      const navFit = await navbar.evaluate(el => {
+        const header = el.getBoundingClientRect();
+        const buttons = [...el.querySelectorAll('button')];
+        return header.left >= 0 && header.right <= window.innerWidth + 1 &&
+          buttons.length === 6 && buttons.every(button => {
+            const rect = button.getBoundingClientRect();
+            const icon = button.querySelector('svg')?.getBoundingClientRect();
+            return rect.width >= 44 && rect.height >= 44 &&
+              rect.left >= header.left && rect.right <= header.right + 1 &&
+              icon && icon.width <= 19 && icon.height <= 19;
+          }) && buttons.every((button, i) => i === 0 ||
+            button.getBoundingClientRect().left >= buttons[i - 1].getBoundingClientRect().right - 1);
+      });
+      assert(navFit, 'Mobile navigation icons, touch targets, or spacing are incorrect');
       await mobile.getByRole('button', { name: 'Projects', exact: true }).click();
       const section = mobile.locator('#projects');
       const heading = section.getByRole('heading', { name: 'Enterprise Platforms & Solutions' });
