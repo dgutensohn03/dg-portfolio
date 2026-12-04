@@ -1,2 +1,2 @@
-:HL["/dg-portfolio/_next/static/chunks/4c25e677dfe7a9a8.css","style"]
-0:{"buildId":"e2lgkkhuCUEnBgMiGpCtz","tree":{"name":"","paramType":null,"paramKey":"","hasRuntimePrefetch":false,"slots":{"children":{"name":"carousel","paramType":null,"paramKey":"carousel","hasRuntimePrefetch":false,"slots":{"children":{"name":"__PAGE__","paramType":null,"paramKey":"__PAGE__","hasRuntimePrefetch":false,"slots":null,"isRootLayout":false}},"isRootLayout":false}},"isRootLayout":true},"staleTime":300}
+:HL["/dg-portfolio/_next/static/chunks/5c04e44a6e3e13d8.css","style"]
+0:{"buildId":"o5MzjoJ78vpttaKsdBkfL","tree":{"name":"","paramType":null,"paramKey":"","hasRuntimePrefetch":false,"slots":{"children":{"name":"carousel","paramType":null,"paramKey":"carousel","hasRuntimePrefetch":false,"slots":{"children":{"name":"__PAGE__","paramType":null,"paramKey":"__PAGE__","hasRuntimePrefetch":false,"slots":null,"isRootLayout":false}},"isRootLayout":false}},"isRootLayout":true},"staleTime":300}
