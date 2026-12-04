@@ -24,6 +24,19 @@ async function main() {
     page.on('pageerror', error => failures.push(error.message));
     const response = await page.goto(base);
     assert(response && response.ok(), 'Homepage failed to load');
+    const desktopNav = page.locator('[data-portfolio-navbar]');
+    await desktopNav.getByRole('button', { name: 'Projects', exact: true }).waitFor();
+    const desktopFit = await desktopNav.evaluate(el => {
+      const bounds = el.getBoundingClientRect();
+      const controls = [...el.querySelectorAll('button')];
+      return bounds.width <= 741 && controls.length === 6 &&
+        controls.every(button => {
+          const rect = button.getBoundingClientRect();
+          return rect.left >= bounds.left && rect.right <= bounds.right + 1 &&
+            rect.height >= 44 && rect.width >= 44;
+        }) && getComputedStyle(controls[0]).flexDirection === 'row';
+    });
+    assert(desktopFit, 'Desktop navigation is not compact or correctly aligned');
     const card = page.locator('article').filter({ has: page.getByRole('heading', { name: /InsureOps/ }) });
     await card.waitFor({ state: 'visible' });
     await checkLinks(card, [caseUrl, live, repo], 'InsureOps card');
@@ -43,7 +56,7 @@ async function main() {
     await page.getByRole('heading', { level: 1 }).waitFor();
     await checkLinks(page, [caseUrl, repo], 'Technical deep dive');
     assert.deepEqual(failures, [], 'Browser runtime errors');
-    for (const viewport of [{ width: 390, height: 844 }, { width: 320, height: 568 }]) {
+    for (const viewport of [{ width: 390, height: 844 }, { width: 320, height: 568 }, { width: 430, height: 932 }]) {
       const mobile = await browser.newPage({ viewport, isMobile: true, hasTouch: true });
       const mobileErrors = [];
       mobile.on('pageerror', error => mobileErrors.push(error.message));
@@ -65,6 +78,8 @@ async function main() {
             button.getBoundingClientRect().left >= buttons[i - 1].getBoundingClientRect().right - 1);
       });
       assert(navFit, 'Mobile navigation icons, touch targets, or spacing are incorrect');
+      assert.equal(await mobile.getByRole('button', { name: 'Go to Projects', includeHidden: true }).count(), 1);
+      assert.equal(await mobile.getByRole('button', { name: 'Go to Projects', includeHidden: true }).isVisible(), false, 'Redundant side navigation must be hidden on phones');
       await mobile.getByRole('button', { name: 'Projects', exact: true }).click();
       const section = mobile.locator('#projects');
       const heading = section.getByRole('heading', { name: 'Enterprise Platforms & Solutions' });
