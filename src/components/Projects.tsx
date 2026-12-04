@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
 import projects, { Project } from "../data/projects";
 import ProjectCard from "./ProjectCard";
 import ProjectModal from "./ProjectModal";
@@ -66,13 +66,7 @@ export default function Projects() {
   return (
     <div className="w-full flex justify-center">
       <div className="w-full max-w-5xl flex flex-col">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-          viewport={{ once: true }}
-          className="mb-12"
-        >
+        <div className="mb-12">
           <h2 className="text-4xl md:text-4xl font-semibold mb-4 text-[var(--fg)]">
             Enterprise Platforms & Solutions
           </h2>
@@ -82,7 +76,7 @@ export default function Projects() {
           <p className="text-sm text-[var(--muted)] mt-2 opacity-80">
             From full-stack operational systems and analytics dashboards to scenario-driven engines, I focus on simplifying complex workflows, enabling useful insights, and building products that can evolve.
           </p>
-        </motion.div>
+        </div>
 
         <div className="mb-10 rounded-2xl border border-[var(--hairline)] bg-[var(--case-card)] p-6 sm:p-8 shadow-sm">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
@@ -101,23 +95,13 @@ export default function Projects() {
 
         <AILifecycleFeature />
 
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          transition={{ staggerChildren: 0.12 }}
-          className="flex flex-wrap justify-center gap-6"
-        >
+        <div className="flex flex-wrap justify-center gap-6">
           {allProjects.map((project) => (
-            <motion.div
-              key={project.id}
-              variants={{ hidden: { opacity: 0, y: 18 }, visible: { opacity: 1, y: 0 } }}
-              transition={{ duration: 0.4, ease: "easeOut" }}
-            >
+            <div key={project.id} className="w-full min-w-0 sm:w-auto">
               <ProjectCard project={project} openModal={() => openModal(project.id)} />
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
 
         <AnimatePresence>
           {modalProject && (
