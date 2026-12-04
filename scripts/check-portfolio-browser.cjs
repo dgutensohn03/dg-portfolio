@@ -43,7 +43,39 @@ async function main() {
     await page.getByRole('heading', { level: 1 }).waitFor();
     await checkLinks(page, [caseUrl, repo], 'Technical deep dive');
     assert.deepEqual(failures, [], 'Browser runtime errors');
-    console.log('Rendered flagship card, image, case study and technical navigation passed');
+    for (const viewport of [{ width: 390, height: 844 }, { width: 320, height: 568 }]) {
+      const mobile = await browser.newPage({ viewport, isMobile: true, hasTouch: true });
+      const mobileErrors = [];
+      mobile.on('pageerror', error => mobileErrors.push(error.message));
+      const mobileResponse = await mobile.goto(base);
+      assert(mobileResponse && mobileResponse.ok(), 'Mobile homepage failed to load');
+      await mobile.getByRole('button', { name: 'Projects', exact: true }).click();
+      const section = mobile.locator('#projects');
+      const heading = section.getByRole('heading', { name: 'Enterprise Platforms & Solutions' });
+      await heading.waitFor({ state: 'visible' });
+      await mobile.waitForFunction(() => {
+        const heading = document.querySelector('#projects h2');
+        if (!heading) return false;
+        const rect = heading.getBoundingClientRect();
+        return rect.top >= 0 && rect.top < window.innerHeight && rect.bottom > 0;
+      });
+      assert.equal(await mobile.locator('[data-scroll-container]').evaluate(el => getComputedStyle(el).scrollSnapType), 'none', 'Mobile scrolling must not snap');
+      const cards = section.locator('article').filter({ has: mobile.getByRole('heading', { name: /InsureOps/ }) });
+      await cards.first().scrollIntoViewIfNeeded();
+      const visible = await cards.first().evaluate(el => {
+        for (let node = el; node; node = node.parentElement) {
+          const style = getComputedStyle(node);
+          if (Number(style.opacity) < 0.99 || style.visibility === 'hidden' || style.display === 'none') return false;
+        }
+        const rect = el.getBoundingClientRect();
+        return rect.left >= 0 && rect.right <= window.innerWidth + 1 && rect.bottom > 0 && rect.top < window.innerHeight;
+      });
+      assert(visible, 'Project card is hidden, clipped, or outside the mobile viewport');
+      await checkLinks(cards.first(), [caseUrl, live, repo], 'Mobile InsureOps card');
+      assert.deepEqual(mobileErrors, [], 'Mobile browser runtime errors');
+      await mobile.close();
+    }
+    console.log('Rendered flagship navigation and mobile project visibility passed');
   } finally {
     await browser.close();
   }
