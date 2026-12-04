@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { ArrowUpRight, Bot, GitPullRequest, ShieldCheck, TestTube2, Workflow } from "lucide-react";
 
 const signals = [
@@ -12,13 +11,7 @@ const signals = [
 
 export default function AILifecycleFeature() {
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.45 }}
-      className="glass relative mb-10 overflow-hidden rounded-2xl"
-    >
+    <article className="glass relative mb-10 overflow-hidden rounded-2xl">
       <div className="relative grid gap-8 p-6 sm:p-8 lg:grid-cols-[1.25fr_.75fr] lg:p-10">
         <div>
           <div className="flex flex-wrap items-center gap-3">
@@ -60,6 +53,6 @@ export default function AILifecycleFeature() {
           </div>
         </div>
       </div>
-    </motion.article>
+    </article>
   );
 }
