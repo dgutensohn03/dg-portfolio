@@ -76,9 +76,7 @@ export default function AppShell() {
           className="relative flex flex-col min-h-[calc(100vh-60px)] min-h-[calc(100dvh-60px)] pt-15 pb-20 md:pb-36 md:snap-start"
         >
           <div className="w-full px-6 sm:px-16 md:px-20 lg:px-28 xl:px-40 mx-auto">
-            <FadeSection>
-              <Projects />
-            </FadeSection>
+            <Projects />
           </div>
 
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-bg to-transparent opacity-3" />
