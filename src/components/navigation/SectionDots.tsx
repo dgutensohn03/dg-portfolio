@@ -19,7 +19,7 @@ const sections: { id: SectionId; icon: React.ElementType; label: string }[] = [
 
 export default function SectionDots({ active, scrollToId }: SectionDotsProps) {
   return (
-    <div className="fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 flex flex-col gap-4 z-40">
+    <div className="fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 hidden md:flex flex-col gap-3 z-40">
       {sections.map(({ id, icon: Icon, label }) => {
         const isActive = active === id;
         return (
@@ -47,7 +47,7 @@ export default function SectionDots({ active, scrollToId }: SectionDotsProps) {
 
             {/* Dot */}
             <div
-              className={`w-3 h-3 rounded-full ring-2 ring-[var(--bg)]/70 ${
+              className={`w-2 h-2 rounded-full ring-2 ring-[var(--bg)]/70 ${
                 isActive ? "bg-(--accent)" : "bg-(--fg)/50"
               }`}
             />
