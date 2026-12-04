@@ -256,8 +256,7 @@ h6 {
   translate: 0 0;
 }
 [data-scroll-container] {
-  scroll-snap-type: y mandatory;
-  scroll-snap-stop: always;
+  /* Responsive snap behavior is controlled by AppShell. */
   scroll-padding-top: 60px;
   scroll-padding-bottom: 70px;
 }
