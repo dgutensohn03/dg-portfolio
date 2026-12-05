@@ -13,8 +13,8 @@ const disciplines = [
 ];
 const stats = [
   { value: "10+", label: "Years of technology experience" },
-  { value: "100,000+", label: "Users served by enterprise applications" },
-  { value: "6", label: "Developers supported and guided" },
+  { value: "100,000+", label: "Estimated enterprise application users" },
+  { value: "Global", label: "Multinational enterprise clients" },
 ];
 
 export default function Hero({ onExplore }: { onExplore: () => void }) {
