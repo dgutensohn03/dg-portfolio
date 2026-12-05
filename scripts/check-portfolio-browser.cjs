@@ -40,6 +40,9 @@ async function main() {
     await page.getByRole('heading', { level: 1, name: /Senior Software Engineer/ }).waitFor();
     assert.equal(await page.locator('[data-career-stats]').getByText('100,000+', { exact: false }).count(), 1);
     await checkLinks(page.locator('#home'), [new URL('experience/', base).href], 'Homepage experience CTA');
+    assert.equal(await page.locator('[data-career-stats] .career-stat-value').count(), 3);
+    assert(await page.locator('[data-career-stats] .career-stat-value').evaluateAll(els => els.every(el => getComputedStyle(el).fontFamily.includes('Space Grotesk'))), 'Career facts use consistent typography');
+    assert.equal(await page.locator('#home .portfolio-link-primary').count(), 1);
     await page.getByRole('button', { name: 'Explore my work' }).click();
     await page.waitForFunction(() => {
       const el = document.querySelector('#projects h2');
