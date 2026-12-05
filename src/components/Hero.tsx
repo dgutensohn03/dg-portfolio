@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { TypeAnimation } from "react-type-animation";
-import { ArrowDownRight, ArrowRight, Github, Linkedin, Mail, BriefcaseBusiness, Layers3, Database, ShieldCheck, Workflow } from "lucide-react";
+import { ArrowRight, Github, Linkedin, Mail, BriefcaseBusiness, Layers3, Database, ShieldCheck, Workflow } from "lucide-react";
 
 const disciplines = [
   { icon: Layers3, label: "Frontend architecture", detail: "React · TypeScript · Design systems" },
@@ -30,12 +30,12 @@ export default function Hero({ onExplore }: { onExplore: () => void }) {
           </div>
           <p className="sr-only">Frontend architecture, full-stack systems, data and analytics, AI-assisted engineering.</p>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--muted)] sm:text-lg">I design and build reliable software that makes complex systems simpler, more accessible, and more useful. I bring a hands-on approach to architecture, delivery, and technical leadership.</p>
-          <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-0">
-            <button type="button" onClick={onExplore} className="portfolio-link portfolio-link-primary">Explore my work <ArrowDownRight size={17} aria-hidden="true" /></button>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <button type="button" onClick={onExplore} className="portfolio-link portfolio-link-primary">Explore my work <ArrowRight size={17} aria-hidden="true" /></button>
             <Link href="/experience/" className="portfolio-link portfolio-link-secondary">View experience <ArrowRight size={17} aria-hidden="true" /></Link>
           </div>
           <div className="mt-3 flex flex-wrap gap-x-5 gap-y-0">
-            {[{icon:Github,label:"GitHub",href:"https://github.com/dgutensohn03"},{icon:Linkedin,label:"LinkedIn",href:"https://www.linkedin.com/in/daniel-gutensohn-a2860a71"},{icon:Mail,label:"Contact",href:"mailto:dgutensohn@icloud.com"}].map(({icon:Icon,label,href}) => <a key={label} href={href} target={label === "Contact" ? undefined : "_blank"} rel={label === "Contact" ? undefined : "noopener noreferrer"} className="portfolio-link portfolio-link-secondary"><Icon size={17} aria-hidden="true" />{label}</a>)}
+            {[{icon:Github,label:"GitHub",href:"https://github.com/dgutensohn03"},{icon:Linkedin,label:"LinkedIn",href:"https://www.linkedin.com/in/daniel-gutensohn-a2860a71"},{icon:Mail,label:"Contact",href:"mailto:dgutensohn@icloud.com"}].map(({icon:Icon,label,href}) => <a key={label} href={href} target={label === "Contact" ? undefined : "_blank"} rel={label === "Contact" ? undefined : "noopener noreferrer"} className="portfolio-link portfolio-link-utility"><Icon size={17} aria-hidden="true" />{label}</a>)}
           </div>
         </div>
         <aside aria-label="Engineering disciplines" className="border-t border-[var(--hairline)] pt-5 lg:border-t-0 lg:border-l lg:pl-8">
