@@ -49,7 +49,7 @@ export default function LearnFeature() {
         ))}
       </div>
 
-      <Link href="/learn" className="portfolio-link portfolio-link-primary mt-5">
+      <Link href="/learn" className="portfolio-link portfolio-link-secondary mt-5">
         <BookOpen size={17} />
         Explore Learn <ArrowRight size={15} />
       </Link>
