@@ -30,27 +30,27 @@ export default function Hero({ onExplore }: { onExplore: () => void }) {
           </div>
           <p className="sr-only">Frontend architecture, full-stack systems, data and analytics, AI-assisted engineering.</p>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--muted)] sm:text-lg">I design and build reliable software that makes complex systems simpler, more accessible, and more useful. I bring a hands-on approach to architecture, delivery, and technical leadership.</p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <button type="button" onClick={onExplore} className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[#121212] transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]">Explore my work <ArrowDownRight size={17} aria-hidden="true" /></button>
-            <Link href="/experience/" className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-[var(--hairline)] bg-[var(--case-card)] px-5 py-3 text-sm font-semibold hover:border-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]">Experience <ArrowRight size={17} aria-hidden="true" /></Link>
+          <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-0">
+            <button type="button" onClick={onExplore} className="portfolio-link portfolio-link-primary">Explore my work <ArrowDownRight size={17} aria-hidden="true" /></button>
+            <Link href="/experience/" className="portfolio-link portfolio-link-secondary">View experience <ArrowRight size={17} aria-hidden="true" /></Link>
           </div>
-          <div className="mt-5 flex flex-wrap gap-1">
-            {[{icon:Github,label:"GitHub",href:"https://github.com/dgutensohn03"},{icon:Linkedin,label:"LinkedIn",href:"https://www.linkedin.com/in/daniel-gutensohn-a2860a71"},{icon:Mail,label:"Contact",href:"mailto:dgutensohn@icloud.com"}].map(({icon:Icon,label,href}) => <a key={label} href={href} target={label === "Contact" ? undefined : "_blank"} rel={label === "Contact" ? undefined : "noopener noreferrer"} className="inline-flex min-h-11 items-center gap-2 rounded-lg px-2.5 text-xs font-medium text-[var(--muted)] hover:text-[var(--fg)] focus-visible:outline-2 focus-visible:outline-[var(--accent)]"><Icon size={17} aria-hidden="true" />{label}</a>)}
+          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-0">
+            {[{icon:Github,label:"GitHub",href:"https://github.com/dgutensohn03"},{icon:Linkedin,label:"LinkedIn",href:"https://www.linkedin.com/in/daniel-gutensohn-a2860a71"},{icon:Mail,label:"Contact",href:"mailto:dgutensohn@icloud.com"}].map(({icon:Icon,label,href}) => <a key={label} href={href} target={label === "Contact" ? undefined : "_blank"} rel={label === "Contact" ? undefined : "noopener noreferrer"} className="portfolio-link portfolio-link-secondary"><Icon size={17} aria-hidden="true" />{label}</a>)}
           </div>
         </div>
-        <aside aria-label="Engineering disciplines" className="rounded-2xl border border-[var(--hairline)] bg-[var(--case-card)] p-5 sm:p-6 shadow-sm">
+        <aside aria-label="Engineering disciplines" className="border-t border-[var(--hairline)] pt-5 lg:border-t-0 lg:border-l lg:pl-8">
           <p className="flex items-center justify-between gap-3 text-xs font-semibold uppercase tracking-[.14em] text-[var(--muted)]"><span>Engineering disciplines</span><BriefcaseBusiness size={17} aria-hidden="true" /></p>
           <div className="mt-4 grid gap-1">
             {disciplines.map(({icon:Icon,label,detail},i) => <div key={label} className="flex min-w-0 items-center gap-3 border-t border-[var(--hairline)] py-4">
-              <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-[var(--hairline)] bg-[var(--accent)]/10 text-[var(--fg)]"><Icon size={19} strokeWidth={1.7} aria-hidden="true" /></span>
+              <span className="grid size-8 shrink-0 place-items-center text-[var(--muted)]"><Icon size={19} strokeWidth={1.7} aria-hidden="true" /></span>
               <div className="min-w-0 flex-1"><p className="text-sm font-semibold">{label}</p><p className="mt-1 text-xs leading-relaxed text-[var(--muted)]">{detail}</p></div>
-              <span aria-hidden="true" className="font-mono text-xs text-[var(--muted)]">0{i+1}</span>
+              <span aria-hidden="true" className="text-xs tabular-nums text-[var(--muted)]">0{i+1}</span>
             </div>)}
           </div>
         </aside>
       </motion.div>
-      <div data-career-stats className="mt-8 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--hairline)] sm:grid-cols-3 lg:mt-12">
-        {stats.map(({value,label}) => <div key={label} className="flex items-center gap-4 bg-[var(--case-card)] px-5 py-4 sm:block sm:p-5"><p className="min-w-[5.5rem] font-mono text-2xl font-semibold tracking-tight text-[var(--fg)] sm:text-3xl">{value}<span className="text-[var(--accent)]">.</span></p><p className="text-xs leading-relaxed text-[var(--muted)] sm:mt-2 sm:text-sm">{label}</p></div>)}
+      <div data-career-stats className="mt-8 grid grid-cols-1 divide-y divide-[var(--hairline)] border-y border-[var(--hairline)] sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:mt-12">
+        {stats.map(({value,label}) => <div key={label} className="grid grid-cols-[minmax(7.5rem,auto)_1fr] items-center gap-3 py-4 sm:block sm:px-5 sm:py-5"><p className="career-stat-value text-[var(--fg)]">{value}</p><p className="text-sm leading-relaxed text-[var(--muted)] sm:mt-2">{label}</p></div>)}
       </div>
     </div>
   );
