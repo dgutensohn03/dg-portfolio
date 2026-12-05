@@ -103,6 +103,32 @@ async function main() {
       });
       assert(visible, 'Project card is hidden, clipped, or outside the mobile viewport');
       await checkLinks(cards.first(), [caseUrl, live, repo], 'Mobile InsureOps card');
+      await cards.first().getByRole('button', { name: /View project details:.*InsureOps/ }).click();
+      const modal = mobile.locator('[data-project-modal]');
+      const scroll = modal.locator('[data-project-modal-scroll]');
+      const title = modal.locator('[data-project-modal-title]');
+      await modal.waitFor({ state: 'visible' });
+      await checkLinks(modal, [caseUrl, deepUrl, live, repo], 'Mobile InsureOps popup');
+      const dimensions = await modal.evaluate(el => {
+        const scroller = el.querySelector('[data-project-modal-scroll]');
+        const metadata = el.querySelector('[data-project-modal-metadata]');
+        return { ratio: scroller.clientHeight / el.clientHeight,
+          overflow: scroller.scrollHeight > scroller.clientHeight,
+          metadataPosition: getComputedStyle(metadata).position };
+      });
+      assert(dimensions.ratio >= 0.65, 'Mobile popup content occupies too little of the modal');
+      assert(dimensions.overflow, 'Mobile popup content is not scrollable');
+      assert.equal(dimensions.metadataPosition, 'relative', 'Mobile project metadata must scroll with the content');
+      const titleBefore = await title.boundingBox();
+      await scroll.evaluate(el => el.scrollTo({ top: el.scrollHeight, behavior: 'instant' }));
+      await mobile.waitForFunction(() => {
+        const el = document.querySelector('[data-project-modal-scroll]');
+        return el && el.scrollTop + el.clientHeight >= el.scrollHeight - 3;
+      });
+      const titleAfter = await title.boundingBox();
+      assert(Math.abs(titleBefore.y - titleAfter.y) <= 1, 'Project title should remain visible while scrolling');
+      await modal.getByRole('button', { name: 'Close modal' }).click();
+      await modal.waitFor({ state: 'hidden' });
       assert.deepEqual(mobileErrors, [], 'Mobile browser runtime errors');
       await mobile.close();
     }
