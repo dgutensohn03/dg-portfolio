@@ -215,7 +215,7 @@ export default function ExperiencePage() {
                           ))}
                         </dl>
                         <p className="mt-4 text-xs leading-relaxed text-[var(--muted)]">Approximate company-reported 2025 workforce figures. LHT also reports 150+ clients, 2,500+ learning experiences and 100+ industry awards across its company history.</p>
-                        <a href="https://www.lhtlearning.com/" target="_blank" rel="noopener noreferrer" className="portfolio-link portfolio-link-secondary">LHT Learning source <ArrowRight size={14} aria-hidden="true" /></a>
+                        <a href="https://www.lhtlearning.com/" target="_blank" rel="noopener noreferrer" className="portfolio-link portfolio-link-utility">LHT Learning source <ArrowRight size={14} aria-hidden="true" /></a>
                       </aside>
                     )}
                     <div className="mt-7 flex flex-wrap gap-2">
