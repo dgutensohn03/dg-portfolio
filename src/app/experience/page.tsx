@@ -71,7 +71,7 @@ const roles = [
       "Designed reusable frontend architecture and scalable UI patterns for data-rich, personalized experiences.",
       "Built an LRS analytics platform that transformed xAPI activity into progress, completion, assessment, and engagement insights.",
       "Delivered a React and TypeScript training portal with authentication, user data, progress, challenges, rewards, and notifications.",
-      "Provided technical direction and support to six developers, coordinated work and estimates, helped resolve implementation issues, and partnered with clients and cross-functional teams.",
+      "Provided technical direction and mentorship to developers, coordinated work and estimates, helped resolve implementation issues, and partnered with clients and cross-functional teams.",
       "Configured Microsoft Entra ID application authentication, including app registrations, redirect URLs, API permissions, and MSAL integration.",
       "Supported deployments and production troubleshooting, and contributed to improvements in engineering practices across projects.",
     ],
