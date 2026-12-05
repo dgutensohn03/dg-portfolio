@@ -157,8 +157,8 @@ export default function ExperiencePage() {
               I’m a senior frontend and full-stack engineer with 10+ years of experience turning complex, people-centered problems into accessible products, scalable platforms, and clearer ways of working.
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
-              <Link href="/#projects" className="btn-solid">Explore selected work <ArrowRight size={16} /></Link>
-              <a href="mailto:dgutensohn@icloud.com" className="btn"><Mail size={17} /> Start a conversation</a>
+              <Link href="/#projects" className="portfolio-link portfolio-link-primary">Explore selected work <ArrowRight size={16} /></Link>
+              <a href="mailto:dgutensohn@icloud.com" className="portfolio-link portfolio-link-secondary"><Mail size={17} /> Start a conversation</a>
             </div>
           </div>
         </section>
@@ -185,7 +185,7 @@ export default function ExperiencePage() {
               {roles.map((role, index) => (
                 <article key={role.company} className="grid gap-8 rounded-2xl border border-[var(--hairline)] bg-[var(--case-card)] p-6 sm:p-8 lg:grid-cols-[.7fr_1.3fr] lg:p-10">
                   <div>
-                    <p className="font-mono text-xs text-[var(--accent)]">0{index + 1}</p>
+                    <p className="text-xs tabular-nums text-[var(--muted)]">0{index + 1}</p>
                     <h2 className="mt-5 text-2xl font-semibold sm:text-3xl">{role.title}</h2>
                     <p className="mt-2 font-medium">{role.company}</p>
                     <p className="mt-4 text-sm text-[var(--muted)]">{role.dates}</p>
@@ -201,8 +201,24 @@ export default function ExperiencePage() {
                         </li>
                       ))}
                     </ul>
+                    {role.company === "LHT Learning" && (
+                      <aside data-employer-context className="mt-7 border-t border-[var(--hairline)] pt-5">
+                        <h3 className="text-base font-semibold">The enterprise environment</h3>
+                        <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">LHT Learning publicly reports working with 150+ clients, delivering 2,500+ learning experiences across 50 global languages, and earning 100+ industry awards. These are company-wide figures, not individual accomplishments or totals limited to my tenure.</p>
+                        <dl className="mt-5 grid grid-cols-2 gap-x-5 gap-y-5 sm:grid-cols-4">
+                          {[["150+","Clients"],["2,500+","Learning experiences"],["50","Global languages"],["100+","Industry awards"]].map(([value,label]) => (
+                            <div key={label}><dd className="career-stat-value text-[var(--fg)]">{value}</dd><dt className="mt-2 text-xs leading-relaxed text-[var(--muted)]">{label}</dt></div>
+                          ))}
+                        </dl>
+                        <p className="mt-5 text-xs leading-relaxed text-[var(--muted)]">Publicly reported client examples include Johnson &amp; Johnson, Pfizer, Humana, Yale Medicine, Acadia, Valvoline and American Electric Power.</p>
+                        <div className="flex flex-wrap gap-x-5">
+                          <a href="https://www.lhtlearning.com/" target="_blank" rel="noopener noreferrer" className="portfolio-link portfolio-link-secondary">LHT Learning source <ArrowRight size={14} aria-hidden="true" /></a>
+                          <a href="https://tier1performance.com/lht-learning-acquisition/" target="_blank" rel="noopener noreferrer" className="portfolio-link portfolio-link-secondary">Acquisition announcement <ArrowRight size={14} aria-hidden="true" /></a>
+                        </div>
+                      </aside>
+                    )}
                     <div className="mt-7 flex flex-wrap gap-2">
-                      {role.stack.map((item) => <span key={item} className="rounded-full border border-[var(--hairline)] px-3 py-1 text-xs text-[var(--muted)]">{item}</span>)}
+                      {role.stack.map((item) => <span key={item} className="text-xs text-[var(--muted)]">{item}</span>)}
                     </div>
                   </div>
                 </article>
@@ -219,7 +235,7 @@ export default function ExperiencePage() {
                 <article key={label} className="rounded-2xl border border-[var(--hairline)] bg-[var(--case-card)] p-6 sm:p-7">
                   <div className="flex items-center gap-3"><Icon size={21} className="text-[var(--accent)]" /><h2 className="text-lg font-semibold">{label}</h2></div>
                   <div className="mt-5 flex flex-wrap gap-2">
-                    {items.map((item) => <span key={item} className="rounded-lg bg-[var(--accent)]/8 px-3 py-2 text-sm text-[var(--muted)]">{item}</span>)}
+                    {items.map((item) => <span key={item} className="text-sm text-[var(--muted)]">{item}</span>)}
                   </div>
                 </article>
               ))}
@@ -248,7 +264,7 @@ export default function ExperiencePage() {
           <div className="mx-auto max-w-3xl">
             <h2 className="text-3xl font-semibold sm:text-5xl">Have a complex problem worth solving?</h2>
             <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-[var(--muted)]">I’m interested in thoughtful teams building products and platforms with meaningful, lasting impact.</p>
-            <div className="mt-9 flex flex-wrap justify-center gap-3"><a href="mailto:dgutensohn@icloud.com" className="btn-solid"><Mail size={17} /> Let’s talk</a><Link href="/" className="btn"><ArrowLeft size={17} /> Return to portfolio</Link></div>
+            <div className="mt-9 flex flex-wrap justify-center gap-3"><a href="mailto:dgutensohn@icloud.com" className="portfolio-link portfolio-link-primary"><Mail size={17} /> Let’s talk</a><Link href="/" className="portfolio-link portfolio-link-secondary"><ArrowLeft size={17} /> Return to portfolio</Link></div>
           </div>
         </section>
       </main>
