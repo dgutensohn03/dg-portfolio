@@ -207,7 +207,7 @@ export default function ExperiencePage() {
                         <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">LHT Learning publicly reports working with 150+ clients, delivering 2,500+ learning experiences across 50 global languages, and earning 100+ industry awards. These are company-wide figures, not individual accomplishments or totals limited to my tenure.</p>
                         <dl className="mt-5 grid grid-cols-2 gap-x-5 gap-y-5 sm:grid-cols-4">
                           {[["150+","Clients"],["2,500+","Learning experiences"],["50","Global languages"],["100+","Industry awards"]].map(([value,label]) => (
-                            <div key={label}><dd className="career-stat-value text-[var(--fg)]">{value}</dd><dt className="mt-2 text-xs leading-relaxed text-[var(--muted)]">{label}</dt></div>
+                            <div key={label} className="flex flex-col"><dt className="order-2 mt-2 text-xs leading-relaxed text-[var(--muted)]">{label}</dt><dd className="order-1 career-stat-value text-[var(--fg)]">{value}</dd></div>
                           ))}
                         </dl>
                         <p className="mt-5 text-xs leading-relaxed text-[var(--muted)]">Publicly reported client examples include Johnson &amp; Johnson, Pfizer, Humana, Yale Medicine, Acadia, Valvoline and American Electric Power.</p>
