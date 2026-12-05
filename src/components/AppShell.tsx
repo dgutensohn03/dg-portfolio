@@ -51,23 +51,19 @@ export default function AppShell() {
       >
         <section
           id="home"
-          className="h-screen h-dvh flex items-center justify-center md:snap-start"
+          className="min-h-dvh flex items-center justify-center pt-28 pb-16 md:pt-32 md:pb-20 md:snap-start"
         >
-          <div className="w-full px-6 sm:px-16 md:px-20 lg:px-28 xl:px-40 mx-auto max-w-6xl">
-            <FadeSection>
-              <Hero />
-            </FadeSection>
+          <div className="w-full px-5 sm:px-10 lg:px-16 mx-auto max-w-7xl">
+            <Hero onExplore={() => scrollTo("projects")} />
           </div>
         </section>
 
         <section
           id="about"
-          className="relative flex min-h-[calc(100vh-60px)] min-h-[calc(100dvh-60px)] pt-15 pb-12 md:pb-0 md:snap-start"
+          className="relative flex min-h-[calc(100dvh-60px)] border-y border-[var(--hairline)] bg-[var(--case-band)] py-20 md:py-24 md:snap-start"
         >
-          <div className="w-full px-6 sm:px-16 md:px-20 lg:px-28 xl:px-40 mx-auto flex flex-col md:items-center md:justify-center">
-            <FadeSection>
-              <About />
-            </FadeSection>
+          <div className="w-full px-5 sm:px-10 lg:px-16 mx-auto max-w-7xl flex flex-col justify-center">
+            <About />
           </div>
         </section>
 
