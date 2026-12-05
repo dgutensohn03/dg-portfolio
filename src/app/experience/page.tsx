@@ -203,18 +203,19 @@ export default function ExperiencePage() {
                     </ul>
                     {role.company === "LHT Learning" && (
                       <aside data-employer-context className="mt-7 border-t border-[var(--hairline)] pt-5">
-                        <h3 className="text-base font-semibold">The enterprise environment</h3>
-                        <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">LHT Learning publicly reports working with 150+ clients, delivering 2,500+ learning experiences across 50 global languages, and earning 100+ industry awards. These are company-wide figures, not individual accomplishments or totals limited to my tenure.</p>
-                        <dl className="mt-5 grid grid-cols-2 gap-x-5 gap-y-5 sm:grid-cols-4">
-                          {[["150+","Clients"],["2,500+","Learning experiences"],["50","Global languages"],["100+","Industry awards"]].map(([value,label]) => (
-                            <div key={label} className="flex flex-col"><dt className="order-2 mt-2 text-xs leading-relaxed text-[var(--muted)]">{label}</dt><dd className="order-1 career-stat-value text-[var(--fg)]">{value}</dd></div>
+                        <h3 className="text-base font-semibold">Global enterprise context</h3>
+                        <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">My work supported multinational organizations in regulated industries, including contributions to award-winning learning projects. Selected client workforce figures illustrate the organizational scale of these environments, not measured users of my applications.</p>
+                        <dl className="mt-5 grid grid-cols-1 gap-y-4 sm:grid-cols-3 sm:gap-x-5">
+                          {[
+                            {value:"138,200",label:"Johnson & Johnson",url:"https://www.sec.gov/Archives/edgar/data/200406/000020040626000016/jnj-20251228.htm"},
+                            {value:"75,000",label:"Pfizer",url:"https://www.sec.gov/Archives/edgar/data/78003/000007800326000026/pfe-20251231.htm"},
+                            {value:"67,060",label:"Humana",url:"https://www.sec.gov/Archives/edgar/data/49071/000004907126000009/hum-20251231.htm"}
+                          ].map(({value,label,url}) => (
+                            <div key={label} className="flex flex-col"><dt className="order-2 mt-1 text-xs text-[var(--muted)]"><a href={url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{label}</a></dt><dd className="order-1 career-stat-value text-[var(--fg)]">{value}</dd></div>
                           ))}
                         </dl>
-                        <p className="mt-5 text-xs leading-relaxed text-[var(--muted)]">Publicly reported client examples include Johnson &amp; Johnson, Pfizer, Humana, Yale Medicine, Acadia, Valvoline and American Electric Power.</p>
-                        <div className="flex flex-wrap gap-x-5">
-                          <a href="https://www.lhtlearning.com/" target="_blank" rel="noopener noreferrer" className="portfolio-link portfolio-link-secondary">LHT Learning source <ArrowRight size={14} aria-hidden="true" /></a>
-                          <a href="https://tier1performance.com/lht-learning-acquisition/" target="_blank" rel="noopener noreferrer" className="portfolio-link portfolio-link-secondary">Acquisition announcement <ArrowRight size={14} aria-hidden="true" /></a>
-                        </div>
+                        <p className="mt-4 text-xs leading-relaxed text-[var(--muted)]">Approximate company-reported 2025 workforce figures. LHT also reports 150+ clients, 2,500+ learning experiences and 100+ industry awards across its company history.</p>
+                        <a href="https://www.lhtlearning.com/" target="_blank" rel="noopener noreferrer" className="portfolio-link portfolio-link-secondary">LHT Learning source <ArrowRight size={14} aria-hidden="true" /></a>
                       </aside>
                     )}
                     <div className="mt-7 flex flex-wrap gap-2">
