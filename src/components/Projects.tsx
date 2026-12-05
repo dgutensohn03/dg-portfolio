@@ -5,9 +5,7 @@ import { AnimatePresence } from "framer-motion";
 import projects, { Project } from "../data/projects";
 import ProjectCard from "./ProjectCard";
 import ProjectModal from "./ProjectModal";
-import AILifecycleFeature from "./AILifecycleFeature";
-import FeaturedCaseStudy from "./FeaturedCaseStudy";
-import { ChartNoAxesCombined } from "lucide-react";
+
 
 const insuranceOperations: Project = {
   id: "insurance-operations",
@@ -58,9 +56,28 @@ const insuranceOperations: Project = {
   tags: [".NET", "C#", "Blazor", "ASP.NET Core", "Full-Stack", "Insurance", "Playwright"]
 };
 
+const aiLifecycle: Project = {
+  id: "ai-assisted-lifecycle",
+  title: "AI-Assisted Engineering Across the Project Lifecycle",
+  client: "Independent project · High Colorado",
+  role: "Software Engineer",
+  shortDescription: "An agentic engineering workflow for designing, implementing, testing and reviewing a reliable route-persistence feature.",
+  description: "Investigated, scoped, implemented and verified a route-persistence feature while retaining ownership of engineering decisions.",
+  tech: ["TypeScript", "React", "AI-assisted development", "Playwright", "Automated testing"],
+  architecture: ["Typed persistence boundary", "Explicit shared URL precedence", "Unit and browser verification"],
+  highlights: ["Lifecycle: investigate, plan, build, verify, review", "Five documented unit tests, two browser flows and four checks"],
+  link: "/ai-assisted-lifecycle/",
+  github: "https://github.com/dgutensohn03/High-Colorado",
+  image: "./images/projects/ai-lifecycle.svg",
+  category: "enterprise",
+  featured: true,
+  tags: ["AI", "Engineering workflow", "Verification"]
+};
+
 export default function Projects() {
   const [modalProject, setModalProject] = useState<string | null>(null);
-  const allProjects = [...projects.filter(p => p.id === "propertyops"), insuranceOperations, ...projects.filter(p => p.id !== "propertyops")];
+  const lrs = projects.find(p => p.id === "learning-analytics-platform");
+  const allProjects = [...(lrs ? [{ ...lrs, demo: "https://dgutensohn03.github.io/LRS-Analytics/", shortDescription: "A professional analytics platform with React and TypeScript architecture, reusable charts and data filtering. The public demo uses synthetic records." }] : []), aiLifecycle, ...projects.filter(p => p.id === "propertyops"), insuranceOperations, ...projects.filter(p => p.id !== "propertyops" && p.id !== "learning-analytics-platform")];
 
   const openModal = (id: string) => setModalProject(id);
   const closeModal = () => setModalProject(null);
@@ -78,20 +95,6 @@ export default function Projects() {
           <p className="text-sm text-[var(--muted)] mt-2 opacity-80">
             From full-stack operational systems and analytics dashboards to scenario-driven engines, I focus on simplifying complex workflows, enabling useful insights, and building products that can evolve.
           </p>
-        </div>
-
-        <div className="mb-9 grid gap-4 lg:grid-cols-2" data-featured-case-studies>
-          <FeaturedCaseStudy
-            icon={ChartNoAxesCombined}
-            category="Engineering case study"
-            context="Professional project · LRS Analytics"
-            title="LRS Analytics Dashboard"
-            description="How I designed the React and TypeScript component architecture, reusable charts, and data-filtering experience for an interactive learning analytics dashboard."
-            note="The original client project is private; the public demo uses synthetic records."
-            primary={{ label: "Read the case study", href: "/lrs-analytics-case-study/", ariaLabel: "Read the LRS Analytics case study" }}
-            secondary={{ label: "Try the live demo", href: "https://dgutensohn03.github.io/LRS-Analytics/", external: true }}
-          />
-          <AILifecycleFeature />
         </div>
 
         <div className="flex flex-wrap justify-center gap-6">
