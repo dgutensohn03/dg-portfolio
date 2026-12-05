@@ -3,8 +3,8 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 
 export const metadata: Metadata = {
-  title: "Daniel Gutensohn - Portfolio",
-  description: "Portfolio of Daniel Gutensohn, showcasing projects in software engineering, data science, and innovation. Explore my work in enterprise solutions, simulations, mobile apps, and more.",
+  title: "Daniel Gutensohn | Senior Software Engineer",
+  description: "Senior software engineer with 10+ years of professional technology experience. Explore enterprise applications, frontend architecture, full-stack systems, analytics, and independent AI-assisted engineering projects.",
 };
 
 export default function RootLayout({
