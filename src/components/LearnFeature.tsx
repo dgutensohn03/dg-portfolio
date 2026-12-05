@@ -42,14 +42,14 @@ export default function LearnFeature() {
             <p className="mt-3 text-sm leading-6 text-[var(--muted)]">
               {article.summary}
             </p>
-            <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[var(--fg)] group-hover:text-[var(--accent)]">
+            <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[var(--link-accent)] underline underline-offset-4">
               Read article <ArrowRight size={15} />
             </span>
           </Link>
         ))}
       </div>
 
-      <Link href="/learn" className="btn mt-7">
+      <Link href="/learn" className="portfolio-link portfolio-link-primary mt-5">
         <BookOpen size={17} />
         Explore Learn <ArrowRight size={15} />
       </Link>
