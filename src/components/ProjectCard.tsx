@@ -22,10 +22,10 @@ export default function ProjectCard({ project, openModal }: Props) {
         <div className="flex flex-wrap gap-x-2 gap-y-1 text-xs text-[var(--muted)]" aria-label="Technologies">
           {project.tech.slice(0, 5).map((t, i) => <span key={t}>{i > 0 && <span aria-hidden="true" className="mr-2">·</span>}{t}</span>)}
         </div>
-        <div className="mt-auto flex flex-col border-t border-[var(--hairline)] pt-2">
-          {hasCaseStudy && project.link ? <a href={projectUrl(project.link)} className="portfolio-link portfolio-link-primary">Explore case study <ArrowRight size={16} aria-hidden="true" /></a> : <button type="button" onClick={openModal} className="portfolio-link portfolio-link-primary">View project details <ArrowRight size={16} aria-hidden="true" /></button>}
-          {(project.demo || (hasCaseStudy && project.github)) && <div className="flex flex-wrap gap-x-4 gap-y-0">{project.demo && <a href={project.demo} target="_blank" rel="noopener noreferrer" className="portfolio-link portfolio-link-secondary">Live application <ArrowUpRight size={14}/></a>}{project.github && <a href={project.github} target="_blank" rel="noopener noreferrer" className="portfolio-link portfolio-link-secondary">Source code <Code2 size={14}/></a>}</div>}
-          {hasCaseStudy && <button type="button" onClick={openModal} className="portfolio-link portfolio-link-secondary">Quick project overview</button>}
+        <div className="mt-auto flex flex-col items-start gap-1 border-t border-[var(--hairline)] pt-4">
+          {hasCaseStudy && project.link ? <a href={projectUrl(project.link)} className="portfolio-link portfolio-link-secondary">Explore case study <ArrowRight size={16} aria-hidden="true" /></a> : <button type="button" onClick={openModal} className="portfolio-link portfolio-link-secondary">View project details <ArrowRight size={16} aria-hidden="true" /></button>}
+          {(project.demo || (hasCaseStudy && project.github)) && <div className="flex flex-wrap gap-x-4 gap-y-0">{project.demo && <a href={project.demo} target="_blank" rel="noopener noreferrer" className="portfolio-link portfolio-link-utility">Live application <ArrowUpRight size={14}/></a>}{project.github && <a href={project.github} target="_blank" rel="noopener noreferrer" className="portfolio-link portfolio-link-utility">Source code <Code2 size={14}/></a>}</div>}
+          {hasCaseStudy && <button type="button" onClick={openModal} className="portfolio-link portfolio-link-utility">Quick project overview</button>}
         </div>
       </div>
     </article>
