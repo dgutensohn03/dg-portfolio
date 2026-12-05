@@ -46,6 +46,15 @@ async function main() {
       return el && el.getBoundingClientRect().top >= 0 && el.getBoundingClientRect().top < innerHeight;
     });
     await page.locator('[data-about-layout]').getByRole('heading', { name: 'Engineering capabilities' }).waitFor();
+    for (const [name, route] of [[/LRS Analytics.*React Dashboard/, 'lrs-analytics-case-study/'], [/AI-Assisted Engineering Across the Project Lifecycle/, 'ai-assisted-lifecycle/']]) {
+      const feature = page.locator('#projects article').filter({ has: page.getByRole('heading', { name }) });
+      assert.equal(await feature.count(), 1, 'Case study must appear exactly once in the project grid');
+      await feature.getByRole('button', { name: /View project details:/ }).waitFor();
+      await checkLinks(feature, [new URL(route, base).href], 'Unified project card');
+      const src = await feature.locator('img').getAttribute('src');
+      assert(src, 'Project card missing preview image');
+      assert((await page.request.get(new URL(src, base).href)).ok(), 'Project card preview image failed');
+    }
     const card = page.locator('article').filter({ has: page.getByRole('heading', { name: /InsureOps/ }) });
     await card.waitFor({ state: 'visible' });
     await checkLinks(card, [caseUrl, live, repo], 'InsureOps card');
