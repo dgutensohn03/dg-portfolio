@@ -1,112 +1,38 @@
-// src/components/About.tsx
-import { motion } from "framer-motion";
+"use client";
 
-const tech = [
-  "React",
-  "Next.js",
-  "TypeScript",
-  "Node.js",
-  "PostgreSQL",
-  "xAPI / SCORM Integration",
-  "Event-Driven Architecture",
-  "Cloud Functions & CI/CD",
-  "Microsoft Entra ID / OAuth 2.0",
-  "Technical Leadership & Delivery",
-  "Performance Optimization",
-  "Accessibility (WCAG 2.1 AA)",
-  "Design Systems",
-  "Modular Component Architecture",
+import Link from "next/link";
+import { ArrowRight, Code2, Server, ChartNoAxesCombined, Users, ShieldCheck, Sparkles } from "lucide-react";
+
+const capabilities = [
+  { icon: Code2, title: "Frontend & UX engineering", detail: "React, Next.js, TypeScript, Vue, accessible interfaces and design systems." },
+  { icon: Server, title: "Backend & integration", detail: "Node.js, REST APIs, PostgreSQL, Firebase, OAuth 2.0 and Microsoft Entra ID." },
+  { icon: ChartNoAxesCombined, title: "Data & learning systems", detail: "Event modeling, xAPI, SCORM, LMS/LRS integration and actionable analytics." },
+  { icon: Users, title: "Technical leadership", detail: "Technical direction, mentoring, estimation, stakeholder collaboration and delivery." },
+  { icon: ShieldCheck, title: "Quality & delivery", detail: "Automated testing, CI/CD, Docker, accessibility, performance and production support." },
+  { icon: Sparkles, title: "Independent engineering exploration", detail: "AI-assisted workflows, MCP, Python data pipelines, .NET and operational platforms." },
 ];
 
 export default function About() {
   return (
-    <div className="w-full flex justify-center">
-      <div className="max-w-3xl flex flex-col items-start text-left">
-
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-          viewport={{ once: true }}
-          className="text-[11px] tracking-wider uppercase text-[var(--accent)]/80 mb-2"
-        >
-          Thoughtful Engineering with Purpose
-        </motion.div>
-
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-          viewport={{ once: true }}
-          className="text-3xl md:text-4xl font-semibold text-[var(--fg)]"
-        >
-          About Me
-        </motion.h2>
-
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.15, duration: 0.4 }}
-          viewport={{ once: true }}
-          className="mt-6 text-[var(--muted)] text-lg leading-snug"
-        >
-          I’m a senior software engineer with over a decade of professional technology experience, combining frontend architecture, full-stack development, systems integration, and user experience design.
-        </motion.p>
-
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.25, duration: 0.4 }}
-          viewport={{ once: true }}
-          className="mt-4 text-[var(--muted)] text-lg leading-snug"
-        >
-          At LHT Learning, I helped deliver enterprise applications serving 100,000+ users, provided technical direction and support to six developers, and contributed to architecture, estimation, delivery, and production support. Building a learning analytics dashboard was a particularly formative experience, bringing together event data, authentication, APIs, and actionable reporting.
-        </motion.p>
-
-        <motion.blockquote
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.35, duration: 0.4 }}
-          viewport={{ once: true }}
-          className="mt-6 pl-4 border-l border-[var(--hairline)] text-[var(--accent)]/90 italic text-base"
-        >
-          “Good engineering is invisible — it gets out of the way so people can work clearly.”
-        </motion.blockquote>
-
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.45, duration: 0.4 }}
-          viewport={{ once: true }}
-          className="mt-6 text-[var(--muted)] text-lg leading-snug"
-        >
-          I care about understanding the problem, choosing appropriate architecture, and helping teams build software they can maintain. My independent projects explore AI-assisted engineering, modern data pipelines, and operational platforms. My established professional capabilities include:
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.7, duration: 0.4 }}
-          className="mt-8"
-        >
-          <p className="text-sm text-[var(--muted)] mb-3 uppercase tracking-wide">
-            Capabilities & Stack
-          </p>
-          <div className="flex flex-wrap gap-2 max-w-3xl">
-            {tech.map((item, i) => (
-              <motion.span
-                key={i}
-                whileHover={{ scale: 1.05 }}
-                transition={{ duration: 0.15 }}
-                className="px-3 py-1 text-sm rounded-full glass border border-[var(--hairline)] hover:border-[var(--accent)]/50 transition-colors duration-200"
-              >
-                {item}
-              </motion.span>
-            ))}
-          </div>
-        </motion.div>
-
+    <div className="w-full" data-about-layout>
+      <div className="grid gap-8 lg:grid-cols-[.85fr_1.15fr] lg:gap-14">
+        <div>
+          <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[.16em] text-[var(--muted)]"><span className="h-px w-7 bg-[var(--accent)]" /> About me</p>
+          <h2 className="mt-5 max-w-lg text-4xl font-semibold leading-[1.08] tracking-[-.04em] sm:text-5xl">Thoughtful engineering<span className="text-[var(--accent)]">.</span><br /> Meaningful impact<span className="text-[var(--accent)]">.</span></h2>
+          <p className="mt-5 text-base leading-relaxed text-[var(--muted)] sm:text-lg">I build software at the intersection of architecture, design, and data. Over a decade of professional technology experience has taught me that useful systems begin with understanding the people and problems behind them.</p>
+          <blockquote className="mt-7 border-l-2 border-[var(--accent)] pl-4 text-base font-medium leading-relaxed text-[var(--fg)]">“Good engineering is invisible — it gets out of the way so people can work clearly.”</blockquote>
+          <Link href="/experience/" className="mt-7 inline-flex min-h-11 items-center gap-2 rounded-lg border border-[var(--hairline)] px-4 py-2 text-sm font-semibold hover:border-[var(--accent)] focus-visible:outline-2 focus-visible:outline-[var(--accent)]">Explore my experience <ArrowRight size={16} aria-hidden="true" /></Link>
+        </div>
+        <div className="space-y-5 text-base leading-relaxed text-[var(--muted)]">
+          <article className="rounded-2xl border border-[var(--hairline)] bg-[var(--case-card)] p-5 sm:p-6"><p className="font-mono text-xs text-[var(--muted)]">01 / Professional engineering</p><h3 className="mt-3 text-xl font-semibold text-[var(--fg)]">From requirements to production</h3><p className="mt-3">At LHT Learning, I helped deliver enterprise applications serving 100,000+ users, supported six developers, and contributed to architecture, estimation, delivery, and production support. I helped improve engineering practices across multiple projects.</p></article>
+          <article className="rounded-2xl border border-[var(--hairline)] bg-[var(--case-card)] p-5 sm:p-6"><p className="font-mono text-xs text-[var(--muted)]">02 / A formative project</p><h3 className="mt-3 text-xl font-semibold text-[var(--fg)]">Turning activity into insight</h3><p className="mt-3">Building a learning analytics dashboard brought together event data, authentication, APIs, and actionable reporting. It deepened my understanding of how architecture and interface decisions shape the usefulness of a product.</p><Link href="/lrs-analytics-case-study/" className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[var(--fg)] underline decoration-[var(--accent)] underline-offset-4 focus-visible:outline-2 focus-visible:outline-[var(--accent)]">Read the case study <ArrowRight size={15} aria-hidden="true" /></Link></article>
+        </div>
+      </div>
+      <div className="mt-10 sm:mt-14">
+        <div className="flex flex-wrap items-end justify-between gap-3"><h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">Engineering capabilities</h3><p className="text-xs text-[var(--muted)]">Professional experience & ongoing exploration</p></div>
+        <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {capabilities.map(({icon:Icon,title,detail}) => <article key={title} className="rounded-xl border border-[var(--hairline)] bg-[var(--case-card)] p-5"><Icon size={22} strokeWidth={1.7} aria-hidden="true" className="text-[var(--fg)]" /><h4 className="mt-4 text-base font-semibold">{title}</h4><p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{detail}</p></article>)}
+        </div>
       </div>
     </div>
   );
