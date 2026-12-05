@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-labelledby="title">
+<title id="title">AI-assisted engineering lifecycle workflow diagram</title>
+<rect width="640" height="400" fill="#1c1c1c"/>
+<rect x="28" y="28" width="584" height="344" rx="18" fill="#222" stroke="#4b5563"/>
+<text x="52" y="68" font-family="Arial,sans-serif" font-size="12" letter-spacing="2" fill="#fb923c">ENGINEERING WORKFLOW</text>
+<text x="52" y="108" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#f3f4f6">Human-led. AI-assisted.</text>
+<g stroke="#fb923c" stroke-width="2" fill="none"><path d="M102 169H538"/><path d="M102 169V199 M211 169V199 M320 169V199 M429 169V199 M538 169V199"/></g>
+<g font-family="Arial,sans-serif" font-size="13" text-anchor="middle" fill="#f3f4f6">
+<g fill="#292929" stroke="#fb923c"><rect x="52" y="199" width="100" height="54" rx="8"/><rect x="161" y="199" width="100" height="54" rx="8"/><rect x="270" y="199" width="100" height="54" rx="8"/><rect x="379" y="199" width="100" height="54" rx="8"/><rect x="488" y="199" width="100" height="54" rx="8"/></g>
+<text x="102" y="230">Investigate</text><text x="211" y="230">Plan</text><text x="320" y="230">Build</text><text x="429" y="230">Verify</text><text x="538" y="230">Review</text>
+</g><path d="M52 285H588" stroke="#4b5563"/>
+<g fill="#f3f4f6" font-family="Arial,sans-serif"><text x="52" y="322" font-size="21" font-weight="700">5</text><text x="80" y="321" font-size="13" fill="#d1d5db">Unit tests</text><text x="250" y="322" font-size="21" font-weight="700">2</text><text x="278" y="321" font-size="13" fill="#d1d5db">Browser flows</text><text x="460" y="322" font-size="21" font-weight="700">4</text><text x="488" y="321" font-size="13" fill="#d1d5db">Checks</text></g>
+</svg>
