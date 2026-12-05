@@ -45,6 +45,13 @@ async function main() {
     assert.equal(await page.locator('[data-career-stats]').getByText('Developers supported and guided', { exact: true }).count(), 0);
     assert(await page.locator('[data-career-stats] .career-stat-value').evaluateAll(els => els.every(el => getComputedStyle(el).fontFamily.includes('Space Grotesk'))), 'Career facts use consistent typography');
     assert.equal(await page.locator('#home .portfolio-link-primary').count(), 1);
+    const heroActions = page.locator('#home .portfolio-link-primary, #home .portfolio-link-secondary');
+    assert.equal(await heroActions.count(), 2);
+    assert(await heroActions.evaluateAll(els => els.every(el => {
+      const style = getComputedStyle(el);
+      return style.borderRadius === '8px' && style.textDecorationLine === 'none' && el.getBoundingClientRect().height >= 44;
+    })), 'Homepage actions must share a compact button style and accessible touch target');
+
     await page.getByRole('button', { name: 'Explore my work' }).click();
     await page.waitForFunction(() => {
       const el = document.querySelector('#projects h2');
