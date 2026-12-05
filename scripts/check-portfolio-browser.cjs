@@ -41,6 +41,8 @@ async function main() {
     assert.equal(await page.locator('[data-career-stats]').getByText('100,000+', { exact: false }).count(), 1);
     await checkLinks(page.locator('#home'), [new URL('experience/', base).href], 'Homepage experience CTA');
     assert.equal(await page.locator('[data-career-stats] .career-stat-value').count(), 3);
+    assert.equal(await page.locator('[data-career-stats]').getByText('Global', { exact: true }).count(), 1);
+    assert.equal(await page.locator('[data-career-stats]').getByText('Developers supported and guided', { exact: true }).count(), 0);
     assert(await page.locator('[data-career-stats] .career-stat-value').evaluateAll(els => els.every(el => getComputedStyle(el).fontFamily.includes('Space Grotesk'))), 'Career facts use consistent typography');
     assert.equal(await page.locator('#home .portfolio-link-primary').count(), 1);
     await page.getByRole('button', { name: 'Explore my work' }).click();
