@@ -19,13 +19,13 @@ export default function ProjectCard({ project, openModal }: Props) {
         <h3 className="text-xl font-bold leading-snug">{project.title}</h3>
         <p className="text-sm text-[var(--muted)]">{project.role}</p>
         <p className="text-sm leading-relaxed text-[var(--muted)]">{project.shortDescription || project.description}</p>
-        <div className="flex flex-wrap gap-1.5" aria-label="Technologies">
-          {project.tech.slice(0, 5).map(t => <span key={t} className="rounded-md border border-[var(--hairline)] px-2 py-1 text-xs">{t}</span>)}
+        <div className="flex flex-wrap gap-x-2 gap-y-1 text-xs text-[var(--muted)]" aria-label="Technologies">
+          {project.tech.slice(0, 5).map((t, i) => <span key={t}>{i > 0 && <span aria-hidden="true" className="mr-2">·</span>}{t}</span>)}
         </div>
-        <div className="mt-auto flex flex-col gap-2 border-t border-[var(--hairline)] pt-4">
-          {hasCaseStudy && project.link ? <a href={projectUrl(project.link)} className="flex min-h-11 items-center justify-between rounded-lg bg-[var(--accent)] px-3 py-2 text-sm font-semibold text-white hover:opacity-90">Explore case study <ArrowRight size={16} aria-hidden="true" /></a> : <button type="button" onClick={openModal} className="flex min-h-11 items-center justify-between rounded-lg bg-[var(--accent)] px-3 py-2 text-sm font-semibold text-white hover:opacity-90">View project details <ArrowRight size={16} aria-hidden="true" /></button>}
-          {(project.demo || (hasCaseStudy && project.github)) && <div className="flex flex-wrap gap-2">{project.demo && <a href={project.demo} target="_blank" rel="noopener noreferrer" className="flex min-h-10 flex-1 items-center justify-center gap-1 rounded-lg border border-[var(--hairline)] px-2 text-xs font-semibold hover:border-[var(--accent)]">Live application <ArrowUpRight size={14}/></a>}{project.github && <a href={project.github} target="_blank" rel="noopener noreferrer" className="flex min-h-10 flex-1 items-center justify-center gap-1 rounded-lg border border-[var(--hairline)] px-2 text-xs font-semibold hover:border-[var(--accent)]">Source code <Code2 size={14}/></a>}</div>}
-          {hasCaseStudy && <button type="button" onClick={openModal} className="min-h-9 text-xs font-medium text-[var(--muted)] hover:underline">Quick project overview</button>}
+        <div className="mt-auto flex flex-col border-t border-[var(--hairline)] pt-2">
+          {hasCaseStudy && project.link ? <a href={projectUrl(project.link)} className="portfolio-link portfolio-link-primary">Explore case study <ArrowRight size={16} aria-hidden="true" /></a> : <button type="button" onClick={openModal} className="portfolio-link portfolio-link-primary">View project details <ArrowRight size={16} aria-hidden="true" /></button>}
+          {(project.demo || (hasCaseStudy && project.github)) && <div className="flex flex-wrap gap-x-4 gap-y-0">{project.demo && <a href={project.demo} target="_blank" rel="noopener noreferrer" className="portfolio-link portfolio-link-secondary">Live application <ArrowUpRight size={14}/></a>}{project.github && <a href={project.github} target="_blank" rel="noopener noreferrer" className="portfolio-link portfolio-link-secondary">Source code <Code2 size={14}/></a>}</div>}
+          {hasCaseStudy && <button type="button" onClick={openModal} className="portfolio-link portfolio-link-secondary">Quick project overview</button>}
         </div>
       </div>
     </article>
