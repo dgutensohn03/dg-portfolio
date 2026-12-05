@@ -45,13 +45,13 @@ export default function Hero() {
         Hello, I'm Daniel.
       </motion.h1>
 
+      <p className="mt-4 text-2xl md:text-3xl font-semibold text-[var(--fg)]">Senior Software Engineer</p>
       <TypeAnimation
         sequence={[
-          "Full-Stack Engineer", 2000,
-          "Platform & Workflow Architect", 2000,
-          "UX-Obsessed Builder", 2000,
-          "Learning Systems Developer", 2000,
-          "Data-Driven Interface Architect", 2000,
+          "Frontend Architecture", 2000,
+          "Full-Stack Systems", 2000,
+          "Data & Analytics", 2000,
+          "AI-Assisted Engineering", 2000,
         ]}
         wrapper="span"
         speed={50}
@@ -65,7 +65,7 @@ export default function Hero() {
         transition={{ delay: 0.4 }}
         className="mt-6 max-w-xl text-[var(--muted)] text-md text-center leading-relaxed px-6 sm:px-12 md:px-20"
       >
-        I turn complex ideas into scalable, maintainable platforms and workflows — building systems that are performant, intuitive, and optimized for real-world impact.
+        I design and build reliable software that makes complex systems simpler, more accessible, and more useful. Over a decade of professional technology experience informs my approach to architecture, delivery, and technical leadership.
       </motion.p>
 
       <motion.div
