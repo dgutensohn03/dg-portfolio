@@ -49,24 +49,38 @@ const impact = [
 
 const roles = [
   {
+    company: "Greystar",
+    title: "Maintenance Technician",
+    dates: "April 2026 – Present",
+    location: "Colorado",
+    summary: "Gained firsthand experience with property operations, service workflows, and enterprise property management systems while continuing independent software engineering work.",
+    highlights: [
+      "Use Yardi and onsite operational workflows to support daily property operations.",
+      "Apply firsthand operational insight to independent engineering work such as PropertyOps, using fictional data rather than employer records.",
+    ],
+    stack: ["Yardi", "Property Operations", "Service Workflows"],
+  },
+  {
     company: "LHT Learning",
-    title: "Lead Full-Stack Engineer",
-    dates: "2019 — 2025",
+    title: "eLearning Developer | Lead Full-Stack Engineering Responsibilities",
+    dates: "May 2019 – November 2025",
     location: "Remote · Westerville, Ohio",
     summary:
-      "Led the architecture and delivery of web applications and digital learning platforms from early discovery through production support.",
+      "Led technical delivery of enterprise web applications and digital learning platforms serving 100,000+ users, from discovery through production support.",
     highlights: [
       "Designed reusable frontend architecture and scalable UI patterns for data-rich, personalized experiences.",
       "Built an LRS analytics platform that transformed xAPI activity into progress, completion, assessment, and engagement insights.",
       "Delivered a React and TypeScript training portal with authentication, user data, progress, challenges, rewards, and notifications.",
-      "Defined solutions, estimated work, reviewed code, mentored teammates, and partnered with clients, UX, product, QA, and engineering.",
+      "Provided technical direction and support to six developers, coordinated work and estimates, helped resolve implementation issues, and partnered with clients and cross-functional teams.",
+      "Configured Microsoft Entra ID application authentication, including app registrations, redirect URLs, API permissions, and MSAL integration.",
+      "Supported deployments and production troubleshooting, and contributed to improvements in engineering practices across projects.",
     ],
     stack: ["React", "Next.js", "TypeScript", "Node.js", "PostgreSQL", "Firebase", "OAuth 2.0", "xAPI"],
   },
   {
     company: "Xcelerate Media",
     title: "Frontend Developer / UI Designer",
-    dates: "2014 — 2019",
+    dates: "June 2014 – March 2019",
     location: "Hybrid · Dublin, Ohio",
     summary:
       "Built responsive digital experiences at the intersection of interface design, frontend engineering, and learning technology.",
@@ -82,6 +96,11 @@ const roles = [
 
 const capabilities = [
   {
+    icon: Sparkles,
+    label: "Independent engineering exploration",
+    items: ["Python", "PySpark", "Delta Lake", "MCP", "AI-assisted development", "C#", ".NET", "Blazor"],
+  },
+  {
     icon: Code2,
     label: "Frontend & UX engineering",
     items: ["React", "Next.js", "TypeScript", "JavaScript", "Vue.js", "Responsive UI", "Design systems", "WCAG 2.1 AA"],
@@ -89,7 +108,7 @@ const capabilities = [
   {
     icon: Network,
     label: "Platforms & data",
-    items: ["Node.js", "Express", "REST APIs", "PostgreSQL / SQL", "Firebase / NoSQL", "OAuth 2.0", "Google Cloud Functions"],
+    items: ["Node.js", "Express", "REST APIs", "PostgreSQL / SQL", "Firebase / NoSQL", "OAuth 2.0", "Google Cloud Functions", "Microsoft Entra ID", "MSAL"],
   },
   {
     icon: Blocks,
@@ -219,6 +238,7 @@ export default function ExperiencePage() {
               <Sparkles size={23} className="text-[var(--accent)]" />
               <p className="mt-5 text-sm font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">Education</p>
               <div className="mt-4 flex gap-3"><GraduationCap size={21} className="mt-0.5 shrink-0 text-[var(--accent)]" /><div><p className="font-semibold">Bachelor of Science</p><p className="mt-1 text-sm text-[var(--muted)]">Computer Science</p></div></div>
+              <div className="mt-4 flex gap-3"><GraduationCap size={21} className="mt-0.5 shrink-0 text-[var(--accent)]" /><div><p className="font-semibold">Associate Degree</p><p className="mt-1 text-sm text-[var(--muted)]">Information Technology</p></div></div>
               <p className="mt-7 border-t border-[var(--hairline)] pt-6 text-sm leading-relaxed text-[var(--muted)]">Based in Littleton, Colorado · Available for remote engineering opportunities.</p>
             </aside>
           </div>

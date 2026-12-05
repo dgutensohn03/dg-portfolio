@@ -10,6 +10,8 @@ const tech = [
   "xAPI / SCORM Integration",
   "Event-Driven Architecture",
   "Cloud Functions & CI/CD",
+  "Microsoft Entra ID / OAuth 2.0",
+  "Technical Leadership & Delivery",
   "Performance Optimization",
   "Accessibility (WCAG 2.1 AA)",
   "Design Systems",
@@ -48,7 +50,7 @@ export default function About() {
           viewport={{ once: true }}
           className="mt-6 text-[var(--muted)] text-lg leading-snug"
         >
-          I build platforms and systems that turn complex ideas into intuitive, reliable experiences. My work spans frontend and backend development, cloud services, and analytics — always with an eye on performance, accessibility, and scale.
+          I’m a senior software engineer with over a decade of professional technology experience, combining frontend architecture, full-stack development, systems integration, and user experience design.
         </motion.p>
 
         <motion.p
@@ -58,7 +60,7 @@ export default function About() {
           viewport={{ once: true }}
           className="mt-4 text-[var(--muted)] text-lg leading-snug"
         >
-          Over the past decade, I’ve led engineering for learning platforms serving hundreds of thousands of users, architecting APIs, databases, and real-time systems, mentoring teammates, and defining standards for scalable, maintainable codebases.
+          At LHT Learning, I helped deliver enterprise applications serving 100,000+ users, provided technical direction and support to six developers, and contributed to architecture, estimation, delivery, and production support. Building a learning analytics dashboard was a particularly formative experience, bringing together event data, authentication, APIs, and actionable reporting.
         </motion.p>
 
         <motion.blockquote
@@ -78,7 +80,7 @@ export default function About() {
           viewport={{ once: true }}
           className="mt-6 text-[var(--muted)] text-lg leading-snug"
         >
-          I thrive at the intersection of design, logic, and data — building systems that are performant, maintainable, and future-proof. These are the capabilities and technologies I work with regularly:
+          I care about understanding the problem, choosing appropriate architecture, and helping teams build software they can maintain. My independent projects explore AI-assisted engineering, modern data pipelines, and operational platforms. My established professional capabilities include:
         </motion.p>
 
         <motion.div
