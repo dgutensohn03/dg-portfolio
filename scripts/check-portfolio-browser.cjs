@@ -37,6 +37,15 @@ async function main() {
         }) && getComputedStyle(controls[0]).flexDirection === 'row';
     });
     assert(desktopFit, 'Desktop navigation is not compact or correctly aligned');
+    await page.getByRole('heading', { level: 1, name: /Senior Software Engineer/ }).waitFor();
+    assert.equal(await page.locator('[data-career-stats]').getByText('100,000+', { exact: false }).count(), 1);
+    await checkLinks(page.locator('#home'), [new URL('experience/', base).href], 'Homepage experience CTA');
+    await page.getByRole('button', { name: 'Explore my work' }).click();
+    await page.waitForFunction(() => {
+      const el = document.querySelector('#projects h2');
+      return el && el.getBoundingClientRect().top >= 0 && el.getBoundingClientRect().top < innerHeight;
+    });
+    await page.locator('[data-about-layout]').getByRole('heading', { name: 'Engineering capabilities' }).waitFor();
     const card = page.locator('article').filter({ has: page.getByRole('heading', { name: /InsureOps/ }) });
     await card.waitFor({ state: 'visible' });
     await checkLinks(card, [caseUrl, live, repo], 'InsureOps card');
@@ -80,6 +89,12 @@ async function main() {
       assert(navFit, 'Mobile navigation icons, touch targets, or spacing are incorrect');
       assert.equal(await mobile.getByRole('button', { name: 'Go to Projects', includeHidden: true }).count(), 1);
       assert.equal(await mobile.getByRole('button', { name: 'Go to Projects', includeHidden: true }).isVisible(), false, 'Redundant side navigation must be hidden on phones');
+      await mobile.getByRole('heading', { level: 1, name: /Senior Software Engineer/ }).waitFor();
+      const homeFits = await mobile.locator('#home').evaluate(el => el.scrollWidth <= el.clientWidth + 1 && el.querySelectorAll('h1').length === 1 && document.querySelectorAll('#home').length === 1);
+      assert(homeFits, 'Mobile homepage has horizontal overflow or duplicate headings/IDs');
+      await mobile.getByRole('button', { name: 'About', exact: true }).click();
+      await mobile.locator('[data-about-layout]').getByRole('heading', { name: 'Engineering capabilities' }).waitFor();
+      assert(await mobile.locator('[data-about-layout]').evaluate(el => el.scrollWidth <= el.clientWidth + 1), 'Mobile About layout overflows');
       await mobile.getByRole('button', { name: 'Projects', exact: true }).click();
       const section = mobile.locator('#projects');
       const heading = section.getByRole('heading', { name: 'Enterprise Platforms & Solutions' });
